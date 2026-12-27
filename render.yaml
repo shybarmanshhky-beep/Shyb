@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: openbattle-arena
+    runtime: docker
+    plan: starter
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    disk:
+      name: openbattle-game-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "3001"
+      - key: DATABASE_PATH
+        value: /data/openbattle.sqlite
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: ADMIN_SESSION_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
